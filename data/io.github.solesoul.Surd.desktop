@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Surd Calculator
+GenericName=Calculator
+Comment=Calculate with exact numbers of any size
+Exec=surd
+Icon=io.github.solesoul.Surd
+Terminal=false
+Categories=Utility;Calculator;
+Keywords=calc;math;maths;exact;fraction;root;logarithm;binary;hexadecimal;factorial;modulo;prime;
+StartupNotify=true

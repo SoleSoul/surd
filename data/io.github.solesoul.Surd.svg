@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Surd Calculator</title>
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#5a5f68"/><stop offset="1" stop-color="#2a2c31"/></linearGradient>
+    <linearGradient id="lcd" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b3bea2"/><stop offset="1" stop-color="#d3dcc4"/></linearGradient>
+    <linearGradient id="digit" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f4f1e9"/><stop offset="1" stop-color="#cfcabe"/></linearGradient>
+    <linearGradient id="operator" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8a95a2"/><stop offset="1" stop-color="#5b6570"/></linearGradient>
+    <linearGradient id="equals" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffb35c"/><stop offset="1" stop-color="#e27f16"/></linearGradient>
+  </defs>
+  <rect x="14" y="8" width="100" height="116" rx="14" fill="#0d0e10"/>
+  <rect x="14" y="4" width="100" height="117" rx="14" fill="#17181a"/>
+  <rect x="15.5" y="5.5" width="97" height="114" rx="12.5" fill="url(#body)"/>
+  <path d="M28 6.5h72" stroke="#8b9099" stroke-width="1.5" stroke-linecap="round"/>
+  <rect x="23" y="13" width="82" height="40" rx="7" fill="#17181a"/>
+  <rect x="26" y="16" width="76" height="34" rx="4.5" fill="url(#lcd)"/>
+  <path d="M30 17.5h68" stroke="#8f997f" stroke-width="3" stroke-linecap="round"/>
+  <path d="M69 28q2-3.5 6-3.5h20M78.5 25q0 13-4.5 19M88.5 25v14q0 5.5 5.5 4.5" fill="none" stroke="#1d2419" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="26" y="62.5" width="16" height="14" rx="3.5" fill="#0d0e10"/>
+  <rect x="26" y="60" width="16" height="14" rx="3.5" fill="url(#digit)"/>
+  <path d="M29.5 60.75h9" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+  <rect x="46" y="62.5" width="16" height="14" rx="3.5" fill="#0d0e10"/>
+  <rect x="46" y="60" width="16" height="14" rx="3.5" fill="url(#digit)"/>
+  <path d="M49.5 60.75h9" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+  <rect x="66" y="62.5" width="16" height="14" rx="3.5" fill="#0d0e10"/>
+  <rect x="66" y="60" width="16" height="14" rx="3.5" fill="url(#digit)"/>
+  <path d="M69.5 60.75h9" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+  <rect x="26" y="81.5" width="16" height="14" rx="3.5" fill="#0d0e10"/>
+  <rect x="26" y="79" width="16" height="14" rx="3.5" fill="url(#digit)"/>
+  <path d="M29.5 79.75h9" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+  <rect x="46" y="81.5" width="16" height="14" rx="3.5" fill="#0d0e10"/>
+  <rect x="46" y="79" width="16" height="14" rx="3.5" fill="url(#digit)"/>
+  <path d="M49.5 79.75h9" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+  <rect x="66" y="81.5" width="16" height="14" rx="3.5" fill="#0d0e10"/>
+  <rect x="66" y="79" width="16" height="14" rx="3.5" fill="url(#digit)"/>
+  <path d="M69.5 79.75h9" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+  <rect x="26" y="100.5" width="16" height="14" rx="3.5" fill="#0d0e10"/>
+  <rect x="26" y="98" width="16" height="14" rx="3.5" fill="url(#digit)"/>
+  <path d="M29.5 98.75h9" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+  <rect x="46" y="100.5" width="16" height="14" rx="3.5" fill="#0d0e10"/>
+  <rect x="46" y="98" width="16" height="14" rx="3.5" fill="url(#digit)"/>
+  <path d="M49.5 98.75h9" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+  <rect x="66" y="100.5" width="16" height="14" rx="3.5" fill="#0d0e10"/>
+  <rect x="66" y="98" width="16" height="14" rx="3.5" fill="url(#digit)"/>
+  <path d="M69.5 98.75h9" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+  <rect x="86" y="62.5" width="16" height="14" rx="3.5" fill="#0d0e10"/>
+  <rect x="86" y="60" width="16" height="14" rx="3.5" fill="url(#operator)"/>
+  <path d="M89.5 60.75h9" stroke="#a9b3be" stroke-width="1.5" stroke-linecap="round"/>
+  <rect x="86" y="81.5" width="16" height="33" rx="3.5" fill="#0d0e10"/>
+  <rect x="86" y="79" width="16" height="33" rx="3.5" fill="url(#equals)"/>
+  <path d="M89.5 79.75h9" stroke="#ffd9a8" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

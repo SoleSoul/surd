@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gresources>
+  <gresource prefix="/io/github/solesoul/Surd">
+    <file preprocess="xml-stripblanks" alias="icons/scalable/apps/io.github.solesoul.Surd.svg">io.github.solesoul.Surd.svg</file>
+  </gresource>
+</gresources>
