@@ -482,5 +482,12 @@ impl Parser<'_> {
 }
 
 pub fn parse(text: &str, is_function: &dyn Fn(&str) -> bool) -> R<Node> {
-    Parser { tokens: tokenize(text)?, is_function, i: 0, depth: 0 }.parse()
+    let mut tokens = tokenize(text)?;
+    // as typed on other calculators: 8 + 1 =
+    if let [_, .., last, _] = &tokens[..]
+        && last.kind == Kind::Op("=")
+    {
+        tokens.remove(tokens.len() - 2);
+    }
+    Parser { tokens, is_function, i: 0, depth: 0 }.parse()
 }

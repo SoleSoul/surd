@@ -89,6 +89,7 @@ struct Window {
     history: gtk::Box,
     history_scroll: gtk::ScrolledWindow,
     result: gtk::Box,
+    display: gtk::Box,
     engine: Engine,
     variables: RefCell<Variables>,
     degrees: Cell<bool>,
@@ -122,7 +123,7 @@ fn label(text: &str, classes: &[&str]) -> gtk::Label {
 
 fn marked_up(text: &str, classes: &[&str]) -> gtk::Label {
     let label = label("", classes);
-    label.set_markup(text);
+    label.set_markup(&on_whole_pixels(text, font_height(classes)));
     label
 }
 
@@ -142,6 +143,67 @@ fn scrolled(child: &impl IsA<gtk::Widget>, height: i32) -> gtk::ScrolledWindow {
 
 fn column(spacing: i32) -> gtk::Box {
     gtk::Box::new(gtk::Orientation::Vertical, spacing)
+}
+
+/// About the height of the font in pixels, as in the style
+fn font_height(classes: &[&str]) -> f64 {
+    let Some(settings) = gtk::Settings::default() else { return 13.0 };
+    let name = settings.gtk_font_name().unwrap_or_default();
+    let font = pango::FontDescription::from_string(&name);
+    let size = f64::from(font.size()) / f64::from(pango::SCALE);
+    let dpi = f64::from(settings.gtk_xft_dpi()) / 1024.0;
+    let dpi = if dpi > 0.0 { dpi } else { 96.0 };
+    let height = if font.is_size_absolute() { size } else { size * dpi / 72.0 };
+    let scale = match classes {
+        c if c.contains(&"surd-line") => 1.45,
+        c if c.contains(&"surd-formula") => 1.1,
+        _ => 1.0,
+    };
+    if height > 0.0 { height * scale } else { 13.0 * scale }
+}
+
+/// Raises and lowers small text by whole pixels, for a font of this height.
+/// Between pixels it's blurred, and GTK doesn't redraw its outer rows
+fn on_whole_pixels(markup: &str, height: f64) -> String {
+    // how much of its own font's height a raised or lowered part moves
+    const UP: f64 = 0.32;
+    const DOWN: f64 = 0.1;
+    const SMALLER: f64 = 0.78;
+    let pixels = |x: f64| x.round().max(1.0) as i32;
+    let small = |rise: i32| format!("<span size=\"78%\" rise=\"{}\">", rise * pango::SCALE);
+    let (mut out, mut rises, mut rest) = (String::new(), vec![], markup);
+    while let Some(start) = rest.find('<') {
+        let end = rest[start..].find('>').map_or(rest.len(), |n| start + n + 1);
+        let tag = &rest[start..end];
+        out += &rest[..start];
+        rest = &rest[end..];
+        let now = rises.last().copied().unwrap_or(0);
+        match tag {
+            "<sup>" => {
+                rises.push(now + pixels(height * UP));
+                out += &small(now + pixels(height * UP));
+            }
+            "<sub>" => {
+                rises.push(now - pixels(height * DOWN));
+                out += &small(now - pixels(height * DOWN));
+            }
+            // a tower's upper floors, which don't get smaller
+            r#"<span baseline_shift="superscript">"# => {
+                let rise = now + pixels(height * SMALLER * UP);
+                rises.push(rise);
+                out += &format!("<span rise=\"{}\">", rise * pango::SCALE);
+            }
+            "</sup>" | "</sub>" | "</span>" => {
+                rises.pop();
+                out += "</span>";
+            }
+            _ => {
+                rises.push(now);
+                out += tag;
+            }
+        }
+    }
+    out + rest
 }
 
 /// The panel that lists the functions
@@ -210,6 +272,7 @@ impl Window {
             history,
             history_scroll,
             result,
+            display: column(6),
             engine: Engine::default(),
             variables: RefCell::default(),
             degrees: Cell::new(false),
@@ -224,7 +287,7 @@ impl Window {
         });
         this.engine.start();
 
-        let display = column(6);
+        let display = &this.display;
         display.add_css_class("surd-display");
         display.append(&this.history_scroll);
         display.append(&this.entry);
@@ -233,7 +296,7 @@ impl Window {
         let body = column(9);
         body.add_css_class("surd-body");
         body.append(&this.toolbar());
-        body.append(&display);
+        body.append(display);
         body.append(&this.keypad());
         this.window.set_child(Some(&body));
         this.connect();
@@ -379,7 +442,11 @@ impl Window {
             .build();
         for (i, &(text, typed)) in keys.iter().enumerate() {
             let button = gtk::Button::builder().focus_on_click(false).hexpand(true).build();
-            button.set_child(Some(&gtk::Label::builder().label(text).use_markup(true).build()));
+            button.set_child(Some(&{
+                let label = gtk::Label::new(None);
+                label.set_markup(&on_whole_pixels(text, font_height(&[])));
+                label
+            }));
             button.add_css_class("surd-key");
             if digits {
                 button.add_css_class("surd-digit");
@@ -632,7 +699,20 @@ impl Window {
         }
     }
 
+    /// Draws all of the display again. GTK draws only what it takes for
+    /// changed, which can leave a row of pixels of the last result, or miss
+    /// one of the new. Once for each result: twice in a frame is no change
+    fn redraw(&self) {
+        // its color with it can't be told from the one without
+        if self.display.has_css_class("surd-other") {
+            self.display.remove_css_class("surd-other");
+        } else {
+            self.display.add_css_class("surd-other");
+        }
+    }
+
     fn show_error(&self, why: &str, place: Option<usize>, entered: bool) {
+        self.redraw();
         empty(&self.result);
         let row = gtk::Box::new(gtk::Orientation::Horizontal, 8);
         if entered {
@@ -649,6 +729,7 @@ impl Window {
     }
 
     fn show_result(&self, reply: &Reply) {
+        self.redraw();
         empty(&self.result);
         self.result.append(&marked_up(&reply.formula, &["dim-label", "surd-formula"]));
         let grid = gtk::Grid::builder().column_spacing(10).build();
@@ -810,4 +891,18 @@ pub fn run() -> glib::ExitCode {
         None => Window::new(app).window.present(),
     });
     app.run_with_args::<&str>(&[])
+}
+
+#[cfg(test)]
+mod tests {
+    use super::on_whole_pixels;
+
+    #[test]
+    fn raised_text_is_on_whole_pixels() {
+        let floor = r#"<span baseline_shift="superscript">"#;
+        let got = on_whole_pixels(&format!("9<sup>9{floor}9</span></sup> a<sub>2</sub>"), 13.33);
+        let wanted = "9<span size=\"78%\" rise=\"4096\">9<span rise=\"7168\">9</span></span> \
+                      a<span size=\"78%\" rise=\"-1024\">2</span>";
+        assert_eq!(got, wanted);
+    }
 }

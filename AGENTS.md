@@ -34,6 +34,10 @@ process.
   renderer for that reason (`GSK_RENDERER`): with a graphics card it took 10
   times the memory and time to start. Nothing may be animated while the window
   is idle; even a blinking cursor took 30% of a processor's core.
+- Look at the window in a compositor that draws with the graphics card (for a
+  headless wlroots one, `WLR_RENDERER=gles2`). Only there does GTK redraw just
+  the changed part of the window, and leave rows of pixels out; with pixman
+  it always draws all of it. `GSK_DEBUG=full-redraw` shows how it should look.
 - Use only what GTK 4.6 has.
 
 ## Checks

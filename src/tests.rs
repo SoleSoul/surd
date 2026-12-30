@@ -152,6 +152,15 @@ fn known_results() {
 }
 
 #[test]
+fn an_equals_sign_may_end_a_formula() {
+    calculating(|| {
+        for (text, wanted) in [("8=", "= 8"), ("1/4 + 1/4 =", "= 0.5"), ("2 = 2 =", "True")] {
+            assert_eq!(lines_of(text, false, 20)[0], wanted, "{text}");
+        }
+    });
+}
+
+#[test]
 fn towers_have_a_size() {
     calculating(|| {
         for (text, wanted) in [
