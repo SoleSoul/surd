@@ -3,7 +3,12 @@
 **A calculator that gets it right.** Small, fast and exact, for the Linux
 desktop and the command line.
 
-<img src="docs/images/surd.png" width="480" alt="Surd's window. Its display says that 0.1 + 0.2 = 0.3 is true, gives the last ten digits of 9^9^9^9 and the first fifty of a billion factorial, and shows that e^(π√163) is 262537412640768743.99999999999925…, which a double makes 262537412640768736">
+<p align="center">
+  <picture>
+    <source media="(min-resolution: 1.25dppx)" srcset="docs/images/surd@2x.png">
+    <img src="docs/images/surd.png" width="560" alt="Surd's window. Its display says that 0.1 + 0.2 = 0.3 is true, gives the last ten digits of 9^9^9^9 and the first fifty of a billion factorial, and shows that e^(π√163) is 262537412640768743.99999999999925…, which a double makes 262537412640768736">
+  </picture>
+</p>
 
 Most calculators work with rounded numbers, so 0.1 + 0.2 isn't quite 0.3, and
 large numbers end in "overflow" or a frozen window. Surd keeps the number
