@@ -765,6 +765,10 @@ fn set_sharp_text(sharp: bool) {
 }
 
 fn on_startup(app: &gtk::Application) {
+    if let Some(settings) = gtk::Settings::default() {
+        // GTK fades the cursor in and out, which keeps the processor busy
+        settings.set_gtk_cursor_blink(false);
+    }
     let style = gtk::CssProvider::new();
     style.load_from_data(STYLE);
     if let Some(display) = gdk::Display::default() {

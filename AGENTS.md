@@ -31,7 +31,9 @@ process.
   `tests/pages.rs`. Put in only what the program printed.
 - Keep it light. Weigh each dependency, and look at the size, start time and
   memory after changes to the window. The window is drawn with GTK's cairo
-  renderer for that reason (`GSK_RENDERER`).
+  renderer for that reason (`GSK_RENDERER`): with a graphics card it took 10
+  times the memory and time to start. Nothing may be animated while the window
+  is idle; even a blinking cursor took 30% of a processor's core.
 - Use only what GTK 4.6 has.
 
 ## Checks
