@@ -176,7 +176,9 @@ impl Request {
                 degrees: degrees == "1",
                 digits: digits.parse().ok()?,
                 variables: variables
-                    .chunks_exact(2)
+                    .as_chunks::<2>()
+                    .0
+                    .iter()
                     .map(|v| (v[0].clone(), v[1].clone()))
                     .collect(),
             },
