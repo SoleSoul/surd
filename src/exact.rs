@@ -759,6 +759,7 @@ pub fn ln_size(x: &Num) -> R<Num> {
                 let (m, c) = biggest(x)?;
                 e.mul(&ln(&ln_size(&Num::single(m, c))?)?)?
             }
+            _ if atom_sign(a)? < 0 => e.mul(&ln(&atom(a.clone()).neg())?)?,
             _ => e.mul(&ln_of_atom(a))?,
         };
         total = total.add(&part)?;

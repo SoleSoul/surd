@@ -289,6 +289,8 @@ impl Window {
             let codes: Vec<u32> = this.held.borrow().keys().copied().collect();
             codes.into_iter().for_each(|code| this.release(code));
         });
+        set_sharp_text(self.window.scale_factor() == 1);
+        self.window.connect_scale_factor_notify(|w| set_sharp_text(w.scale_factor() == 1));
         self.window.connect_is_active_notify(move |_| release_all(()));
         // this keeps the window's data for as long as the window is there
         let this = RefCell::new(Some(self.clone()));
@@ -744,6 +746,21 @@ impl Window {
         self.entry.insert_text(text, &mut at);
         self.entry.grab_focus_without_selecting();
         self.entry.set_position(at);
+    }
+}
+
+/// On screens with large pixels, lines of text begin on whole ones: small text
+/// is blurred between them
+fn set_sharp_text(sharp: bool) {
+    let Some(settings) = gtk::Settings::default() else { return };
+    settings.set_gtk_hint_font_metrics(sharp);
+    // since GTK 4.16 it takes that setting only when told to
+    let rendering = settings
+        .find_property("gtk-font-rendering")
+        .and_then(|p| glib::EnumClass::with_type(p.value_type()))
+        .and_then(|values| values.to_value_by_nick(if sharp { "manual" } else { "automatic" }));
+    if let Some(rendering) = rendering {
+        settings.set_property_from_value("gtk-font-rendering", &rendering);
     }
 }
 

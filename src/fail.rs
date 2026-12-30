@@ -36,7 +36,7 @@ impl std::fmt::Display for Fail {
     fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
         f.write_str(match self {
             Fail::Calc(text, _) => text,
-            Fail::Undecided | Fail::Vague => "Can't tell this from 0",
+            Fail::Undecided | Fail::Vague => "This is too hard to work out",
             Fail::Huge => "This is too large to work out",
             Fail::NotWhole => "This is for whole numbers",
             Fail::TooLong => "This is too long to show",

@@ -152,6 +152,20 @@ fn known_results() {
 }
 
 #[test]
+fn towers_have_a_size() {
+    calculating(|| {
+        for (text, wanted) in [
+            ("2^2^2^100 * ln(2) > 5", "True"),
+            ("3^2^2^2^2^100 > 2^2^2^2^2^100", "True"),
+            ("ln(2) * 10^10^30 + ln(ln(2)) > 0", "True"),
+            ("10^10^10^10^10^100", "≈ 10^10^10^10^10^100"),
+        ] {
+            assert_eq!(lines_of(text, false, 20).join("|"), wanted, "{text}");
+        }
+    });
+}
+
+#[test]
 fn digits_are_rounded_to_the_nearest() {
     calculating(|| {
         for (text, wanted) in [
