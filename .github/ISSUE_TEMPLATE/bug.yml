@@ -1,0 +1,26 @@
+name: Something is wrong
+description: A wrong result, a crash, or a window that doesn't look right
+labels: [bug]
+body:
+  - type: input
+    id: formula
+    attributes:
+      label: What did you type?
+      placeholder: 0.1 + 0.2
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did Surd show, and what should it?
+      description: If the window looks wrong, a screenshot helps most.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version and system
+      description: What `surd --version` prints, and your distribution and desktop
+      placeholder: surd 0.1.1, Arch Linux, Owlbox
+    validations:
+      required: true

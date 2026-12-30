@@ -34,19 +34,20 @@ process.
   renderer for that reason (`GSK_RENDERER`): with a graphics card it took 10
   times the memory and time to start. Nothing may be animated while the window
   is idle; even a blinking cursor took 30% of a processor's core.
-- Look at the window in a compositor that draws with the graphics card (for a
-  headless wlroots one, `WLR_RENDERER=gles2`). Only there does GTK redraw just
-  the changed part of the window, and leave rows of pixels out; with pixman
-  it always draws all of it. `GSK_DEBUG=full-redraw` shows how it should look.
+- GTK redraws only what it takes for changed, and can leave out rows of
+  pixels. `tests/window.sh` finds that. By eye it shows only in a compositor
+  that draws with the graphics card (`WLR_RENDERER=gles2` for a headless one).
 - Use only what GTK 4.6 has.
 
 ## Checks
 
-    cargo fmt --check
-    cargo clippy --all-targets -- -D warnings
-    cargo test
+    make check
 
-A change to the window has to be looked at in the window too, in a light and a
+It needs Xvfb, xdotool, ImageMagick, Noto Sans and desktop-file-utils. GitHub
+runs the same on each push, and once a month for what a new Rust or GTK breaks.
+
+A bug gets a test that fails, and then the fix. A wrong result goes into
+`src/tests.rs`. A change to the window has to be looked at in the window too, in a light and a
 dark theme.
 
 ## Handoff between sessions
@@ -71,5 +72,18 @@ before committing or reverting them.
 ## Releases
 
 Set the version in `Cargo.toml` and run `cargo build` so that `Cargo.lock`
-follows, add it to `CHANGELOG.md`, commit, tag `vX.Y.Z` and push the tag. The
-AUR package builds from the tag.
+follows, add it to `CHANGELOG.md` and commit. Then, once the user agreed to
+publish it:
+
+    ./release.sh ~/path/to/the/AUR/clone
+
+It runs the checks, pushes the commit and its tag, and updates the AUR package.
+
+## Upkeep
+
+- Dependabot opens a pull request a month with new versions of the crates and
+  actions. Merge it when the checks pass.
+- When Arch gets an MPFR or GMP with another soname, raise `pkgrel` in the AUR
+  package, so that people build it again.
+- GitHub stops the monthly run after 60 days without a commit, and says so by
+  email. The Actions page turns it on again.

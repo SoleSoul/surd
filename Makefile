@@ -1,4 +1,5 @@
 # make && sudo make install
+# make check                 runs all the tests
 # make install ALIAS=calc    also installs it under a second name
 # DESTDIR and PREFIX are as usual; make uninstall takes the same options
 
@@ -13,7 +14,11 @@ all:
 	cargo build --release --locked
 
 check:
+	cargo fmt --check
+	cargo clippy --locked --all-targets -- -D warnings
 	cargo test --locked
+	desktop-file-validate data/$(APP).desktop
+	tests/window.sh
 
 install:
 	install -Dm755 target/release/surd "$(BINDIR)/surd"
