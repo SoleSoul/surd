@@ -47,8 +47,10 @@ It needs Xvfb, xdotool, ImageMagick, Noto Sans and desktop-file-utils. GitHub
 runs the same on each push, and once a month for what a new Rust or GTK breaks.
 
 A bug gets a test that fails, and then the fix. A wrong result goes into
-`src/tests.rs`. A change to the window has to be looked at in the window too, in a light and a
-dark theme.
+`src/tests.rs`. A change to the window has to be looked at in the window too, in
+a light and a dark theme. While another Surd runs, such as the installed one,
+the new one only opens a window of that one; with
+`DBUS_SESSION_BUS_ADDRESS=disabled:` it runs by itself.
 
 ## Handoff between sessions
 
