@@ -12,7 +12,8 @@ surd=${1:-target/debug/surd}
 
 if [ -n "${PICTURES:-}" ]; then # inside Xvfb
     "$surd" 2>"$PICTURES.log" &
-    window=$(timeout 60 xdotool search --sync --onlyvisible --name "Surd Calculator" | tail -n 1)
+    window=$(timeout 30 xdotool search --sync --onlyvisible --name "Surd Calculator" | tail -n 1)
+    [ -n "$window" ] || { echo "The window didn't open" >&2; cat "$PICTURES.log" >&2; exit 1; }
     sleep 2
     xdotool windowfocus "$window"
     n=0
@@ -39,9 +40,11 @@ trap 'rm -rf "$out"' EXIT
 mkdir "$out/gtk-4.0"
 printf '[Settings]\ngtk-font-name=Noto Sans 10\n' > "$out/gtk-4.0/settings.ini"
 export XDG_CONFIG_HOME="$out"
-draw() { PICTURES=$out/$1 xvfb-run -a -s "-screen 0 800x900x24" "$0" "$surd"; }
-draw usual &
-GSK_DEBUG=full-redraw draw whole
+# away from this desktop, where a second Surd opens its window in the first one
+export GDK_BACKEND=x11 DBUS_SESSION_BUS_ADDRESS=disabled:
+draw() { PICTURES=$out/$1 xvfb-run -a -n "$2" -s "-screen 0 800x900x24" "$0" "$surd"; }
+draw usual 100 &
+GSK_DEBUG=full-redraw draw whole 200
 wait $!
 
 wrong=0

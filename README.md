@@ -88,6 +88,7 @@ formula, or press the keys:
 | `x = 5`, then `x^2` | names |
 | `ans` | the last result; a formula that starts with `+` goes on from it |
 | Up, Down, Esc | earlier formulas, clear |
+| Ctrl+N, Ctrl+Q | another window, close them all |
 
 The **Reference** button lists all the functions.
 

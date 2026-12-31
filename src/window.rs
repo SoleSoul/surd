@@ -868,6 +868,15 @@ fn on_startup(app: &gtk::Application) {
     });
     app.add_action(&quit);
     app.set_accels_for_action("app.quit", &["<Control>q"]);
+    let new = gio::SimpleAction::new("new", None);
+    let weak = app.downgrade();
+    new.connect_activate(move |_, _| {
+        if let Some(app) = weak.upgrade() {
+            app.activate();
+        }
+    });
+    app.add_action(&new);
+    app.set_accels_for_action("app.new", &["<Control>n"]);
 }
 
 pub fn run() -> glib::ExitCode {
@@ -886,10 +895,7 @@ pub fn run() -> glib::ExitCode {
         .resource_base_path("/io/github/solesoul/Surd")
         .build();
     app.connect_startup(on_startup);
-    app.connect_activate(|app| match app.active_window() {
-        Some(window) => window.present(),
-        None => Window::new(app).window.present(),
-    });
+    app.connect_activate(|app| Window::new(app).window.present());
     app.run_with_args::<&str>(&[])
 }
 
